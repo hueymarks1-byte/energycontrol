@@ -1,7 +1,7 @@
-/* EnergyControl Growth V1.4. Disabled until an EU Umami Hobby website is configured. */
+/* EnergyControl Growth V1.4. Configured with the supplied Umami Cloud website ID. Consent required. */
 (() => {
   "use strict";
-  const config = Object.freeze({websiteId: "", scriptUrl: "", hostUrl: ""});
+  const config = Object.freeze({websiteId: "83060c38-d637-4c4e-a321-322ee732493b", scriptUrl: "https://cloud.umami.is/script.js", hostUrl: "https://gateway.umami.is"});
   const events = new Set(["calculator_used","report_created","report_print_requested","plus_preview_clicked","price_interest_yes","price_interest_no"]);
   const seen = new Set();
   const key = "ec-analytics-consent-v1";
@@ -11,7 +11,7 @@
   const configured = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(config.websiteId) &&
       /^https:\/\/[a-z0-9.-]+\.umami\.is\/[a-zA-Z0-9._/-]+$/.test(config.scriptUrl) && /^https:\/\/[a-z0-9.-]+\.umami\.is$/.test(config.hostUrl);
   const optedOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
-  const canSend = () => configured && !optedOut && choice === "yes" && allowedPaths.has(path);
+  const canSend = () => configured && location.hostname === "energycontrol-jm6p.onrender.com" && !optedOut && choice === "yes" && allowedPaths.has(path);
   const cleanPayload = (name) => {
     const obj = {website:config.websiteId,hostname:location.hostname,url:path,title:document.title};
     if (name) obj.name = name;
@@ -30,7 +30,7 @@
     }
   });
   // No network request or storage access when unconfigured.
-  if (!configured || optedOut || !allowedPaths.has(path)) return;
+  if (!configured || location.hostname !== "energycontrol-jm6p.onrender.com" || optedOut || !allowedPaths.has(path)) return;
   try { choice = sessionStorage.getItem(key); } catch (_) {}
   const get = id => document.getElementById(id);
   const display = () => {
@@ -59,6 +59,8 @@
     script.setAttribute("data-website-id",config.websiteId);
     script.setAttribute("data-host-url",config.hostUrl);
     script.setAttribute("data-auto-track","false");
+    script.setAttribute("data-errors","false");
+    script.setAttribute("data-performance","false");
     script.setAttribute("data-exclude-search","true");
     script.setAttribute("data-exclude-hash","true");
     script.setAttribute("data-do-not-track","true");
