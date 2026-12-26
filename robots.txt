@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://energycontrol-jm6p.onrender.com/sitemap.xml
+Sitemap: https://mijnenergiecontrol.nl/sitemap.xml
